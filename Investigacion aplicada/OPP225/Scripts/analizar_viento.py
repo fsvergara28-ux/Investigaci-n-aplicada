@@ -1,7 +1,11 @@
-# %%
+# %% Inicialización
+
 
 import sys  
 print(sys.executable)
+
+
+
 
 # %%
 from pathlib import Path
@@ -12,7 +16,15 @@ FIG = BASE / "figuras"
 FIG.mkdir(exist_ok=True)
 archivos = sorted((BASE / "datos").glob("viento_*.csv"))
 
-# %%
+
+
+
+
+# %% Trabajo con los datos descargados, resumen de velocidades y graficos de serie temporal y direcciones como ejemplo. Segunda parte: frecuencia de procedencia del viento en porcentaje por sitio.
+
+
+
+
 if len(archivos) != 3:
     raise RuntimeError("Primero ejecute descargar_viento.py")
 df = pd.concat([pd.read_csv(p) for p in archivos], ignore_index=True)
@@ -52,10 +64,12 @@ fig.savefig(FIG / "direcciones.png", dpi=160)
 plt.close(fig)
 print("Listo: ver carpeta figuras")
 
-# %%
+# %%Primera parte: resumen de velocidades y graficos de serie temporal y direcciones como ejemplo. Segunda parte: frecuencia de procedencia del viento en porcentaje por sitio.
+
 
 
 print("\nFrecuencia de procedencia del viento:")
+
 
 
 
@@ -77,4 +91,10 @@ for sitio, parte in df.groupby("sitio"):
 
     print("\n", sitio)
     print(porcentajes.round(2))
+# %% Cambio final de línea para que el archivo termine con una línea vacía
+#Cambios realizados:
+#- Se agregó un comentario al final del archivo para indicar que se realizó un cambio final de línea
+
+# Cambios2
+
 # %%
