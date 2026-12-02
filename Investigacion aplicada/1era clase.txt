@@ -1,0 +1,12 @@
+Variables:
+escribir texto con comillas "texto"
+i
+if
+mientras que
+par
+auxiliar
+centinela
+debuggear
+tabla de seguimiento
+operadores
+concatenar
